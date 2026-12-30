@@ -13,7 +13,7 @@ toc: true
 toc_sticky: true
 
 date: 2023-05-15
-last_modified_at: 2023-05-15
+last_modified_at: 2026-12-30
 ---
 <img src="/assets/images/posts_img/dart/rezvani-IIDZ77VDVQE-unsplash.jpg" width="600">
 [Photo by Rezvani](https://unsplash.com/ko/%EC%82%AC%EC%A7%84/IIDZ77VDVQE)
@@ -36,8 +36,8 @@ void main() {
   var person = Person();
   var name = person.name;
   print(name);
-  player.name = 'Too';
-  print(player.name);
+  person.name = 'Too';
+  print(person.name);
   
   person.sayHello();
 }
@@ -63,8 +63,8 @@ Person(this.name, this.age);
 ``` dart
 ...
 Person.origin(String name, int age)
-      : name = 'ralph',
-        age = 20;
+      : name = name,
+        age = age;
 
 // use
 var person = Person.origin('tete', 30);
@@ -104,7 +104,7 @@ Exited.
 
 #### Cascade Notation 
 
-Casecade notation `..`, `?..` 을 사용해서 반복되는 이름을 생략 가능합니다.   
+Cascade notation `..`, `?..` 을 사용해서 반복되는 이름을 생략 가능합니다.   
 
 ``` dart
 // as is
@@ -163,6 +163,7 @@ class Player extends Human {
   Team team;
 
 
+  @override
   void walk() {
     print('im walking');
   }
@@ -185,7 +186,7 @@ class Coach extends Human {
 ```
 
 #### Inheritance
-`Dart`는 객체지향 프로그래밍이기 때문에 상속도 가능합니다. 부모 클래스는 `Super class`이며 상속 받는 자식 클래스는 `Sub class`가 됩니다. 
+`Dart`는 객체지향 언어이기 때문에 상속도 가능합니다. 부모 클래스는 `Super class`이며 상속 받는 자식 클래스는 `Sub class`가 됩니다. 
 
 ``` dart
 enum Team { blue, red} // enum
@@ -231,20 +232,20 @@ Exited.
 ```
 
 #### Mixins
-`Mixin`은 여러 클래스 계층 구조에서 클래스의 코드를 재사용 하게 해줍니다.
+`Mixin`은 여러 클래스 계층 구조에서 클래스의 코드를 재사용 하게 해줍니다. Dart 3부터는 `mixin` 키워드로 선언해야 `with`로 사용할 수 있습니다.
 
 ``` dart
-class Strong {
+mixin Strong {
   final double strengthLevel = 1000.99;
 }
 
-class QuickRunner {
+mixin QuickRunner {
   void runQuick() {
     print('run!');
   }
 }
 
-class Tall {
+mixin Tall {
   final double height = 1.99;
 }
 

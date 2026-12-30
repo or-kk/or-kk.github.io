@@ -1,13 +1,13 @@
 # main links
 main:
   - title: "Home"
-    url: https://ralph-12.github.io/
+    url: /
 
   - title: "About"
     url: /about/
 
   - title: "GitHub"
-    url: https://github.com/ralph-12
+    url: https://github.com/or-kk
 
   # - title: "Projects"
   #   url: /projects/
