@@ -83,3 +83,15 @@ div.highlighter-rouge,
 figure.highlight {
   border: 1px solid #2c2f36;
 }
+
+/* tables: 다크 배경에서 줄이 보이도록 */
+.page__content thead {
+  background-color: #1f2126;
+  border-bottom: 2px solid #4a4f59;
+}
+.page__content th {
+  color: $text-color;
+}
+.page__content td {
+  border-bottom: 1px solid #3a3e46;
+}
