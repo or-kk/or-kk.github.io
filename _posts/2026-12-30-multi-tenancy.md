@@ -23,6 +23,7 @@ last_modified_at: 2026-12-30
 - 반대 개념은 **싱글테넌트**: 고객마다 서버와 DB를 따로 하나씩 띄우는 방식
 
 ### 비유: 아파트
+
 | | 싱글테넌트 | 멀티테넌트 |
 |---|---|---|
 | 비유 | 단독주택 여러 채 | 아파트 한 동 |
@@ -82,6 +83,7 @@ CREATE TABLE orders (
 );
 CREATE INDEX idx_orders_tenant ON orders (tenant_id);
 ```
+
 | id | tenant_id | item | price |
 |---|---|---|---|
 | 1 | cafe_a | 아메리카노 | 4500 |
@@ -102,6 +104,7 @@ SELECT item, price FROM orders;
 - 언제: 테넌트가 아주 많고 작은 경우(소규모 SaaS)
 
 ### 한눈에 비교
+
 | | ① DB 분리 | ② 스키마 분리 | ③ 공유 테이블 |
 |---|---|---|---|
 | 격리 수준 | 높음 | 중간 | 낮음(코드로 보장) |

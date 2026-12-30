@@ -26,5 +26,10 @@
    src: url(/assets/css/fonts/RIDIBatang.otf);
 }
 
-
-   
+/* 모바일: 프로필 사진과 목차를 숨겨 본문이 바로 보이게 */
+@media (max-width: 1023px) {
+  .author__avatar,
+  .sidebar__right {
+    display: none;
+  }
+}
